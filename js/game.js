@@ -178,7 +178,7 @@ document.addEventListener('click', (event) => {
 }, true);
 
 // Draws a screen, moves the clock to its time and tells the duck in the city its next stop.
-function screen(html, time, stop) {
+function showScreen(html, time, stop) {
   app.innerHTML = html;
   if (time !== undefined) {
     setTime(time);
@@ -198,7 +198,7 @@ const CLAIM = '<b>AI does the fast part.</b> <b>I&nbsp;make&nbsp;the&nbsp;call a
 function home() {
   const from = new URLSearchParams(location.search).get('from'); // The link of a shared result, see share/.
   const unfinished = game.hunter && !game.message && (game.huntDone ? (!triaged() ? 'triage' : game.shipped === null ? 'release' : 'message') : game.hunter === 'you' ? 'hunt' : 'watch');
-  screen(`
+  showScreen(`
     <section class="home">
       <div class="pitch">
         <p class="tagline">${Object.hasOwn(CLASSES, from) ? `Sent by ${called(from)}. And you are?` : 'A CV you can play'}</p>
@@ -245,7 +245,7 @@ function home() {
 function hunt() {
   if (game.huntDone) return huntResult();
   game.hunter = 'you'; // Also after Back from the AI: the hunt goes on where you left it.
-  screen(`
+  showScreen(`
     <section class="work hunt">
       <div class="side">
         <h2>Find the bugs</h2>
@@ -373,7 +373,7 @@ function hunt() {
 // After your own hunt you get the same report I would get from my AI, with your finds next to it.
 function huntResult() {
   const found = ownFinds().length;
-  screen(`
+  showScreen(`
     <section class="work watch">
       <div class="side">
         <h2>${found === BUG_COUNT ? 'All 10. You beat my AI' : `You found ${found}/${BUG_COUNT}${game.handedOver === null ? '' : ' before you peeked'}`}</h2>
@@ -406,7 +406,7 @@ function triage() {
   if (index === BUG_COUNT) return triageSummary();
 
   const bug = BUGS[index];
-  screen(`
+  showScreen(`
     <section class="triage">
       <h2>What stops the release?</h2>
       ${ticket(bug, `${character({ robot: true })}<p>${AI_SAYS[bug.ai]}</p>`)}
@@ -503,7 +503,7 @@ function triageSummary() {
   ].filter((vote, index) => own || index !== 1);
   const title = all ? `You sorted ${triageScore()}&nbsp;of&nbsp;${BUG_COUNT} like I&nbsp;would`
     : own ? `<span class="together">You sorted ${own},</span> <span class="together">I sorted ${own === BUG_COUNT - 1 ? 'the last one' : `the other ${BUG_COUNT - own}`}</span>` : `I sorted all ${BUG_COUNT} for you`;
-  screen(`
+  showScreen(`
     <section class="summary">
       <h2>${title}</h2>
       <div>
@@ -522,7 +522,7 @@ function triageSummary() {
 // ---------- Level 3: release call ----------
 
 function releaseCall() {
-  screen(`
+  showScreen(`
     <section class="release">
       <h2>Do we ship?</h2>
       <blockquote><b>Your PM</b>The client is on the other line. Are we good to go at five?</blockquote>
@@ -550,7 +550,7 @@ function saturday() {
     ['The client', 'Call me. Now.'],
     ['Your PM', 'Who said we were good to go?'],
   ];
-  screen(`
+  showScreen(`
     <section class="saturday">
       <div class="phone" aria-live="polite">
         <p>9:12</p>
@@ -567,7 +567,7 @@ function saturday() {
 
 // Every answer can be tried and changed. The one that is picked at the end counts.
 function pickMessage() {
-  screen(`
+  showScreen(`
     <section class="narrow">
       <h2>${game.shipped ? 'Second try. Now say it.' : 'Good call. Now say it.'}</h2>
       <p>Your PM has one minute to tell the client why. Which message do you send?</p>
@@ -636,7 +636,7 @@ function result() {
     ['Release', game.shipped ? 'Second try' : 'Held it'],
   ];
   if (game.tried.length === MESSAGES.length) facts.push(['Bonus', 'Tested every answer']);
-  screen(`
+  showScreen(`
     <section class="ending">
       <div class="card">
         <div>
@@ -700,7 +700,7 @@ document.addEventListener('click', async (event) => {
 
 function human() {
   const played = Boolean(game.message);
-  screen(`
+  showScreen(`
     <section class="human">
       <div class="intro">
         ${played ? '<h2>You just had my kind of Friday.</h2>' : `<h2 class="claim">${CLAIM}</h2>`}

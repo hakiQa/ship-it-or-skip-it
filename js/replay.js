@@ -122,7 +122,7 @@ function watch() {
     game.hunter = 'ai';
   }
   const start = huntTime(game.seconds); // After your own hunt the clock stays where you left it.
-  screen(`
+  showScreen(`
     <section class="work watch">
       <div class="side">
         <div class="watch-top">${character({ robot: true })}<h2>My AI at work</h2></div>
