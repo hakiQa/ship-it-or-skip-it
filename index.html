@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ship It or Skip It</title>
+  <meta name="description" content="A CV you can play, by Vojislav Abramović, QA engineer. A duck shop goes live on Friday at five, with 10 bugs in it. Do you ship it?">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ship It or Skip It">
+  <meta property="og:description" content="A CV you can play, by Vojislav Abramović, QA engineer. A duck shop goes live on Friday at five, with 10 bugs in it. Do you ship it?">
+  <meta property="og:url" content="https://hakiqa.github.io/ship-it-or-skip-it/">
+  <meta property="og:image" content="https://hakiqa.github.io/ship-it-or-skip-it/img/share/start.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ship It or Skip It. A rubber duck and a robot duck above a city at sunset.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='14' cy='16' r='14' fill='%23ffcf24'/><path d='M23 14c5-2 8 0 9 2-1 4-6 5-9 3z' fill='%23ff7a1a'/><circle cx='18' cy='11' r='3' fill='%230b1250'/></svg>">
+  <link rel="preload" href="fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.dataset.screen = location.hash.slice(1) || 'home'; // Before the first paint, so nothing jumps.</script>
+</head>
+<body>
+  <header>
+    <a id="home" href="#" title="Home" aria-label="Home" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 9.8V20h12V9.8M10 20v-5.5h4V20"/></svg></a>
+    <button type="button" id="back" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span>Back</span></button>
+    <div id="clock">
+      <span class="dial" aria-hidden="true"><i class="hour"></i><i class="minute"></i></span>
+      <span class="time"><b></b><small></small></span>
+    </div>
+    <ol id="steps" aria-label="Release pipeline"></ol>
+    <p id="step"></p>
+    <button type="button" id="mobile" title="Mobile view" data-count="Mobile view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 18.5h3"/></svg>Mobile view</button>
+    <a id="who" href="#human">Meet the human</a>
+  </header>
+  <main id="app"><noscript>This game needs JavaScript.</noscript></main>
+  <footer class="skyline"><a id="meet" href="#human">Meet the human</a></footer>
+  <p id="turn">Turn your phone upright.<br>The ducks need the height.</p>
+  <script src="js/counter.js"></script>
+  <script src="js/shop.js"></script>
+  <script src="js/browser.js"></script>
+  <script src="js/ducks.js"></script>
+  <script src="js/quack.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/party.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/papers.js"></script>
+  <script src="js/shot.js"></script>
+  <script src="js/share.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/touch.js"></script>
+  <script src="js/device.js"></script>
+  <script src="js/replay.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Duck & Cover shop - release status
+
+**Decision: do not go live until bugs 1, 2 and 3 are fixed and retested.**
+
+**Today:** hide the discount badge (5). It says -50%, the real discount is 25%: legal risk.
+
+**What a customer sees now**
+
+1. Pays twice for one click, sees one order.
+2. Is charged on "Continue", with no chance to check the order.
+3. Pays €30 extra for two or more ducks.
+
+**Can wait**
+
+- 4: choosing blue shows a green duck.
+- 6: quantity can go negative (cannot be ordered).
+- 7: three stars shown for a 4.8 rating.
+- 8: the "Hear it quack" button is silent.
+- 9: delivery text is cut off.
+- 10: color can be changed after ordering.
+
+**What happens next**
+
+1. Developer hides the badge and fixes 1, 2 and 3.
+2. I retest them and the whole order flow.
+3. If they pass, we release; the rest follows.
+
+Tested in Chromium at desktop and phone sizes, not on real devices.
